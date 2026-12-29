@@ -3,13 +3,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import type { CategoryId, Project } from '@/content/types';
 import { categories } from '@/content/types';
-import { Shot } from '@/components/ui';
-import SystemMap from '@/components/SystemMap';
+import { Frame, StatusLine } from '@/components/ui';
 
-export type WorkCard = Pick<Project, 'slug' | 'title' | 'kind' | 'summary' | 'categories' | 'status' | 'statusNote' | 'stack' | 'cover' | 'diagram' | 'tone'>;
-
-/** Rows alternate in proportion so ten projects do not read as ten identical tiles. */
-const spans = ['full', 'major', 'minor', 'minor', 'major', 'half', 'half', 'half', 'half', 'full'];
+export type WorkCard = Pick<Project, 'slug' | 'title' | 'kind' | 'summary' | 'categories' | 'status' | 'statusNote' | 'stack' | 'cover' | 'diagram' | 'mat'>;
 
 export default function WorkIndex({ projects }: { projects: WorkCard[] }) {
   const [filter, setFilter] = useState<CategoryId | 'all'>('all');
@@ -26,20 +22,18 @@ export default function WorkIndex({ projects }: { projects: WorkCard[] }) {
       </div>
       <ul className="work-index">
         {visible.map((project, index) => {
-          const span = filter === 'all' ? spans[index] ?? 'half' : visible.length % 2 === 1 && index === 0 ? 'full' : 'half';
+          // Two flagship projects lead the full list. A filtered list only needs one wide row when its count is odd.
+          const wide = index < (filter === 'all' ? 2 : visible.length % 2);
           return (
-            <li key={project.slug} className={`work-card span-${span}`}>
-              <div className={`work-cover${project.cover ? '' : ' ink'}`}>
-                {project.cover
-                  ? <Shot picture={{ ...project.cover, alt: '' }} sizes={span === 'full' ? '(min-width: 900px) 800px, 92vw' : '(min-width: 900px) 700px, 92vw'} priority={index === 0} />
-                  : project.diagram && <div aria-hidden="true"><SystemMap diagram={project.diagram} compact /></div>}
-              </div>
+            <li key={project.slug} className={wide ? 'work-card work-wide split' : 'work-card'}>
+              {!wide && <Frame project={project} sizes="(min-width: 700px) 600px, 92vw" decorative />}
               <div className="work-text">
-                <h2><Link href={`/work/${project.slug}/`}>{project.title}</Link></h2>
-                <p className="work-kind">{project.kind}</p>
-                <p>{project.summary}</p>
-                <p className="work-meta"><strong>{project.status}.</strong> {project.stack.slice(0, 4).join(', ')}</p>
+                <h2 className="title"><Link href={`/work/${project.slug}/`}>{project.title}</Link></h2>
+                <p>{project.kind}</p>
+                <p className="quiet">{project.summary}</p>
+                <StatusLine project={project} />
               </div>
+              {wide && <Frame project={project} sizes="(min-width: 960px) 820px, 92vw" priority={index === 0} decorative />}
             </li>
           );
         })}

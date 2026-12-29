@@ -4,12 +4,12 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-row">
+    <footer className="site-footer ink">
+      <div className="wrap"><div className="split">
         <div>
           <Link href="/" className="logo-link" aria-label={`${site.shortName}, home`}><Logo /></Link>
-          <p>{site.role}<br />{site.location}</p>
         </div>
+        <div className="halves">
         <nav aria-label="Footer">
           <ul>
             {navigation.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
@@ -21,7 +21,8 @@ export default function Footer() {
           <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub<span className="visually-hidden"> (opens in a new tab)</span></a></li>
           <li><a href={site.cv} download>Download CV</a></li>
         </ul>
-      </div>
+        </div>
+      </div></div>
     </footer>
   );
 }

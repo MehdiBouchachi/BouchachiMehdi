@@ -1,52 +1,69 @@
+/*
+ * One frame for every project picture: the same proportion, the project's own quiet colour,
+ * and the screen set inside it. A photograph or a drawing uses the frame differently, never its size.
+ */
+.frame { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--mat, var(--surface)); container-type: inline-size; }
+.frame > img { width: 84%; border-radius: 6px; box-shadow: 0 1px 2px rgb(16 21 28 / 0.12), 0 12px 32px rgb(16 21 28 / 0.14); }
+.frame-full > img { width: 100%; height: 100%; border-radius: 0; box-shadow: none; object-fit: cover; }
+.frame img { transition: transform 600ms var(--ease); }
+a:hover .frame img, .work-card:hover .frame img { transform: scale(1.015); }
+
+/* The drawing used where a project has no picture that may be shown. */
+.frame-map { display: grid; width: 76%; height: 72%; }
+.frame-map li { position: relative; display: flex; gap: 2.4cqw; }
+.frame-map li + li { padding-top: 5cqw; }
+.frame-map li + li::before, .frame-map li + li::after { content: ''; position: absolute; top: 0; left: 24%; width: 1px; height: 5cqw; background: var(--accent); }
+.frame-map li + li::after { left: 76%; }
+.frame-map span { display: grid; flex: 1; place-items: center; min-width: 0; padding: 0 1cqw; border: 1px solid var(--rule-strong); border-radius: 0.5cqw; background: var(--surface); font-size: clamp(9px, 2.3cqw, 19px); font-weight: 500; line-height: 1.2; text-align: center; }
+
 /* Architecture drawing: tiers joined by labelled lines. */
-.system-map { padding: clamp(20px, 3vw, 40px); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.tier { display: grid; gap: 10px 24px; }
-.tier-name { font-size: var(--text-s); font-weight: 600; color: var(--muted); }
-.tier-nodes { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-.node { padding: 12px 14px; border: 1px solid var(--rule-strong); border-radius: 2px; background: var(--bg); }
-.node strong { display: block; font: 600 1rem/1.3 var(--display); }
-.node span { display: block; margin-top: 3px; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
-.tier-link { position: relative; display: flex; align-items: center; min-height: 52px; padding: 8px 0 8px 40px; font-size: 0.86rem; line-height: 1.35; color: var(--accent); }
-.tier-link::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 5px; width: 2px; background: var(--accent); }
-.tier-link::after { content: ''; position: absolute; left: 16px; bottom: 3px; width: 10px; height: 10px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.system-aside { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--rule-strong); font-size: var(--text-s); color: var(--muted); }
+.system-map { padding: clamp(20px, 3vw, 32px); border-radius: var(--radius); background: var(--surface); }
+.tier { display: grid; gap: 8px var(--gap); }
+.tier-name { font-size: var(--type-note); font-weight: 600; color: var(--muted); }
+.tier-nodes { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.node:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.node { padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--bg); }
+.node strong { display: block; line-height: 1.4; }
+.node span { display: block; margin-top: 4px; font-size: var(--type-note); line-height: 1.5; color: var(--muted); }
+.tier-link { position: relative; display: flex; align-items: center; min-height: 48px; padding: 8px 0 8px 40px; font-size: var(--type-note); line-height: 1.4; color: var(--muted); }
+.tier-link::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 1px; width: 1px; background: var(--accent); }
+.tier-link::after { content: ''; position: absolute; left: 17px; bottom: 1px; width: 7px; height: 7px; border: solid var(--accent); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.system-aside { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--type-note); color: var(--muted); }
 @media (min-width: 640px) {
-  .tier { grid-template-columns: 120px 1fr; }
-  .tier-name { padding-top: 13px; }
+  .tier { grid-template-columns: 112px 1fr; }
+  .tier-name { padding-top: 17px; }
+  .tier-nodes { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+  .node:last-child:nth-child(odd) { grid-column: auto; }
   .tier-link { grid-column: 2; }
 }
-.system-map-compact { padding: clamp(18px, 2.4vw, 32px); }
-.system-map-compact .tier { grid-template-columns: 1fr; gap: 0; }
-.system-map-compact .tier-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.system-map-compact .tier-nodes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
-.system-map-compact .node span { font-size: 0.8rem; }
-.system-map-compact .tier-link { grid-column: 1; min-height: 40px; padding-block: 5px 7px; font-size: 0.8rem; }
 
-/* Process: tabs and one drawing that gains a layer per stage. */
-.process-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
-.process-tabs button { min-height: 52px; padding: 10px 6px; border-bottom: 3px solid var(--rule); font: 600 1rem/1.2 var(--display); color: var(--muted); }
-.process-tabs button:hover { color: var(--ink); background: var(--surface); }
-.process-tabs button[data-passed] { border-bottom-color: var(--accent); }
-.process-tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--accent); background: var(--surface); }
-.process-tabs button:focus-visible { outline-offset: -4px; }
-.process-board { display: grid; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
-.process-panels { padding: clamp(22px, 3vw, 44px); border-top: 1px solid var(--rule); }
-.process-panels h3 { font: 400 var(--text-l)/1.4 var(--serif); letter-spacing: 0; }
-.process-panels dl { display: grid; gap: 18px; margin-top: 26px; }
+/* Process: the stages stand in the rail, and one drawing gains a layer per stage. */
+.process-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: 32px; }
+.process-tabs button { min-height: 48px; padding: 8px 0; border-top: 1px solid var(--rule); text-align: left; font-weight: 500; color: var(--muted); }
+.process-tabs button:hover { color: var(--ink); }
+.process-tabs button[aria-selected='true'] { color: var(--accent); font-weight: 600; box-shadow: inset 0 2px 0 var(--accent); }
+@media (min-width: 960px) {
+  .process-tabs { grid-template-columns: 1fr; }
+  .process-tabs button[aria-selected='true'] { padding-left: 16px; box-shadow: inset 2px 0 0 var(--accent); }
+}
+.process-canvas { border-radius: var(--radius); background: var(--surface); }
+.process-panels { margin-top: 24px; }
+.process-panels > div { display: grid; gap: 24px var(--gap); }
+.process-panels h3 { font-size: var(--type-lead); font-weight: 500; line-height: 1.5; }
 .process-panels dt { font-weight: 600; }
 .process-panels dd { color: var(--muted); }
 .process-panels dd a { color: var(--accent); }
-@media (min-width: 700px) { .process-tabs { grid-template-columns: repeat(6, 1fr); } }
-@media (min-width: 980px) {
-  .process-board { grid-template-columns: 7fr 5fr; }
-  .process-panels { border-top: 0; border-left: 1px solid var(--rule); }
+@media (min-width: 700px) {
+  .process-panels > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .process-panels dl { display: grid; grid-column: span 2; grid-template-columns: subgrid; }
 }
-.drawing { width: 100%; height: auto; align-self: center; padding: clamp(6px, 2vw, 28px); fill: none; stroke: var(--ink); stroke-width: 2; }
-.drawing text { fill: var(--ink); stroke: none; font: 600 16px var(--sans); }
+@media (max-width: 699px) { .process-panels dl { display: grid; gap: 16px; } }
+.drawing { display: block; width: 100%; max-width: 720px; height: auto; margin-inline: auto; padding: clamp(8px, 2vw, 24px); fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.drawing text { fill: var(--ink); stroke: none; font: 600 15px var(--sans); }
 .drawing g:not([data-on]) { display: none; }
 .drawing .planned rect, .drawing .planned path { stroke: var(--rule-strong); stroke-dasharray: 6 6; }
 .drawing:not([data-stage='2']) .planned rect, .drawing:not([data-stage='2']) .planned path { stroke: var(--ink); stroke-dasharray: none; }
-.drawing:not([data-stage='2']) .planned rect { fill: var(--surface); }
-.drawing .checks path { stroke: var(--positive); stroke-width: 3; }
+.drawing:not([data-stage='2']) .planned rect { fill: var(--bg); }
+.drawing .checks path { stroke: var(--positive); stroke-width: 2.5; }
 .drawing .boundary { stroke: var(--accent); }
 .drawing .gate { fill: var(--accent); stroke: none; }

@@ -37,7 +37,7 @@ export const archive: Project = {
   responsibilities: ['Competition engine and data model', 'World model, terrain and rendering engine', 'Accessible 2D and text alternatives', 'Load, concurrency and browser testing'],
   stack: ['C#', '.NET', 'PostgreSQL', 'TypeScript', 'React', 'Three.js', 'Docker'],
   cover: { src: '/work/archive-world.webp', width: 1800, height: 1125, alt: 'Night view of a domed hall on a moor in The Archive’s 3D atlas, with lit windows and roads leading away' },
-  tone: 'dark',
+  mat: 'full',
   links: [],
   featured: {
     problem: 'Capture-the-flag events run on a page of boxes. Making one feel like a place usually puts fairness and performance at risk.',

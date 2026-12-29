@@ -1,9 +1,9 @@
 import type { SystemDiagram } from '@/content/types';
 
 /** Architecture drawing in plain HTML: it reflows on a phone, and its text can be read, selected and translated. */
-export default function SystemMap({ diagram, compact = false }: { diagram: SystemDiagram; compact?: boolean }) {
+export default function SystemMap({ diagram }: { diagram: SystemDiagram }) {
   return (
-    <div className={compact ? 'system-map system-map-compact' : 'system-map'} role="group" aria-label={diagram.label}>
+    <div className="system-map" role="group" aria-label={diagram.label}>
       <ol>
         {diagram.tiers.map((tier) => (
           <li key={tier.name} className="tier">
@@ -20,7 +20,7 @@ export default function SystemMap({ diagram, compact = false }: { diagram: Syste
           </li>
         ))}
       </ol>
-      {!compact && diagram.aside && <p className="system-aside"><strong>{diagram.aside.name}.</strong> {diagram.aside.detail}</p>}
+      {diagram.aside && <p className="system-aside"><strong>{diagram.aside.name}.</strong> {diagram.aside.detail}</p>}
     </div>
   );
 }

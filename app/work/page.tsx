@@ -11,14 +11,14 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function WorkPage() {
-  const cards = projects.map(({ slug, title, kind, summary, categories, status, statusNote, stack, cover, diagram, tone }) => ({
-    slug, title, kind, summary, categories, status, statusNote, stack, cover, tone, diagram: cover ? undefined : diagram,
+  const cards = projects.map(({ slug, title, kind, summary, categories, status, statusNote, stack, cover, diagram, mat }) => ({
+    slug, title, kind, summary, categories, status, statusNote, stack, cover, mat, diagram: cover ? undefined : diagram,
   }));
   return (
     <>
-      <div className="wrap page-head">
+      <div className="wrap page-head split">
         <h1>Work</h1>
-        <p className="lead">Commercial platforms, systems in progress, university work and prototypes. The status on each project is its real one.</p>
+        <p className="statement">Commercial platforms, systems in progress, university work and prototypes. The status on each project is its real one.</p>
       </div>
       <div className="wrap"><WorkIndex projects={cards} /></div>
       <Closing title="Have a system in mind?" text="Tell me what it should do and what stands in the way. I will reply with questions, and an honest view of what it takes." />

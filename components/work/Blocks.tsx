@@ -9,10 +9,10 @@ function BlockView({ block }: { block: Block }) {
     case 'list':
       return <ul className="plain-list prose">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
     case 'facts':
-      return <dl className="ruled">{block.items.map((item) => <div key={item.term}><dt>{item.term}</dt><dd>{item.detail}</dd></div>)}</dl>;
+      return <dl className="rows">{block.items.map((item) => <div key={item.term}><dt>{item.term}</dt><dd>{item.detail}</dd></div>)}</dl>;
     case 'decisions':
       return (
-        <dl className="ruled decisions">
+        <dl className="rows">
           {block.items.map((item) => (
             <div key={item.decision}>
               <dt>{item.decision}</dt>
@@ -25,15 +25,15 @@ function BlockView({ block }: { block: Block }) {
       return (
         <div className="compare">
           {[block.before, block.after].map((side) => (
-            <div key={side.label}><h3>{side.label}</h3><ul>{side.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div key={side.label}><h3 className="list-title">{side.label}</h3><ul>{side.items.map((item) => <li key={item}>{item}</li>)}</ul></div>
           ))}
         </div>
       );
     case 'diagram':
-      return <figure className="wide"><SystemMap diagram={block.diagram} /><figcaption>{block.caption}</figcaption></figure>;
+      return <figure><SystemMap diagram={block.diagram} /><figcaption>{block.caption}</figcaption></figure>;
     case 'pictures':
       return (
-        <div className={`pictures pictures-${block.layout ?? 'single'} wide`}>
+        <div className={`pictures pictures-${block.layout ?? 'single'}`}>
           {block.pictures.map((picture) => (
             <figure key={picture.src}>
               <Shot picture={picture} sizes={block.layout === 'single' ? '(min-width: 1100px) 900px, 92vw' : '(min-width: 1100px) 440px, 92vw'} />
@@ -45,8 +45,8 @@ function BlockView({ block }: { block: Block }) {
     case 'progress':
       return (
         <div className="progress">
-          <div><h3>Implemented</h3><ul data-done>{block.done.map((item) => <li key={item}>{item}</li>)}</ul></div>
-          <div><h3>{block.nextLabel ?? 'Not done yet'}</h3><ul>{block.next.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div><h3 className="list-title">Implemented</h3><ul data-done>{block.done.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div><h3 className="list-title">{block.nextLabel ?? 'Not done yet'}</h3><ul>{block.next.map((item) => <li key={item}>{item}</li>)}</ul></div>
         </div>
       );
     case 'evidence':

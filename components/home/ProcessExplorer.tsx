@@ -84,17 +84,21 @@ export default function ProcessExplorer() {
   };
 
   return (
-    <div className="process" ref={root}>
-      <div className="process-tabs" role="tablist" aria-label="Engineering stages" onKeyDown={onKeyDown}>
-        {stages.map((stage, index) => (
-          <button
-            key={stage.id} type="button" role="tab" id={`tab-${stage.id}`} aria-controls={`panel-${stage.id}`} aria-selected={index === active}
-            data-passed={index < active || undefined} tabIndex={index === active ? 0 : -1} ref={(node) => { tabs.current[index] = node; }} onClick={() => setActive(index)}
-          >{stage.name}</button>
-        ))}
+    <div className="process split" ref={root}>
+      <div className="rail">
+        <h2 id="process-title">How a system gets built</h2>
+        <p className="quiet">Choose a stage to see what it adds and what you receive.</p>
+        <div className="process-tabs" role="tablist" aria-label="Engineering stages" onKeyDown={onKeyDown}>
+          {stages.map((stage, index) => (
+            <button
+              key={stage.id} type="button" role="tab" id={`tab-${stage.id}`} aria-controls={`panel-${stage.id}`} aria-selected={index === active}
+              tabIndex={index === active ? 0 : -1} ref={(node) => { tabs.current[index] = node; }} onClick={() => setActive(index)}
+            >{stage.name}</button>
+          ))}
+        </div>
       </div>
-      <div className="process-board">
-        <SystemDrawing stage={active + 1} />
+      <div>
+        <div className="process-canvas"><SystemDrawing stage={active + 1} /></div>
         <div className="process-panels">
           {stages.map((stage, index) => (
             <div key={stage.id} role="tabpanel" id={`panel-${stage.id}`} aria-labelledby={`tab-${stage.id}`} hidden={index !== active} tabIndex={0}>

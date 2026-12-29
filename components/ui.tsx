@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Picture, Project } from '@/content/types';
@@ -19,11 +19,30 @@ export function Shot({ picture, sizes, priority = false, className = '' }: { pic
   return <Image className={`shot ${className}`.trim()} src={picture.src} width={picture.width} height={picture.height} alt={picture.alt} sizes={sizes} priority={priority} />;
 }
 
-export function StatusLine({ project }: { project: Project }) {
+/** The same frame for every project: its screen on its own colour, a photograph edge to edge, or its architecture. */
+export function Frame({ project, sizes, priority = false, decorative = false }: { project: Pick<Project, 'cover' | 'diagram' | 'mat'>; sizes: string; priority?: boolean; decorative?: boolean }) {
+  const { cover, diagram, mat } = project;
+  if (cover) {
+    return (
+      <div className={mat === 'full' ? 'frame frame-full' : 'frame'} style={mat === 'full' ? undefined : { '--mat': mat } as CSSProperties}>
+        <Image src={cover.src} width={cover.width} height={cover.height} alt={decorative ? '' : cover.alt} sizes={sizes} priority={priority} />
+      </div>
+    );
+  }
+  if (!diagram) return null;
+  return (
+    <div className="frame ink" style={{ '--mat': mat } as CSSProperties} {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': diagram.label })}>
+      <ol className="frame-map" aria-hidden="true">
+        {diagram.tiers.map((tier) => <li key={tier.name}>{tier.nodes.map((node) => <span key={node.name}>{node.name}</span>)}</li>)}
+      </ol>
+    </div>
+  );
+}
+
+export function StatusLine({ project }: { project: Pick<Project, 'status' | 'statusNote'> }) {
   return (
     <p className="status" data-live={project.status === 'Live' || undefined}>
-      <strong>{project.status}</strong>
-      <span>{project.statusNote}</span>
+      <strong>{project.status}.</strong> {project.statusNote}
     </p>
   );
 }

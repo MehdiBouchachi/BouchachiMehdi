@@ -39,7 +39,7 @@ export const aerolab: Project = {
   responsibilities: ['Message contract between devices and site', 'Edge service, synchronisation and cloud API', 'Web dashboard and mobile application', 'Portable firmware core and device simulator'],
   stack: ['Go', 'ESP32', 'Raspberry Pi', 'MQTT', 'SQLite', 'PostgreSQL', 'React', 'TypeScript', 'Expo'],
   cover: { src: '/work/aero-overview.webp', width: 1800, height: 1125, alt: 'AeroLab V2 dashboard listing simulated growing units with water temperature, pH and conductivity' },
-  tone: 'light',
+  mat: '#dbe6df',
   links: [{ label: 'V2 source code', href: 'https://github.com/MehdiBouchachi/aerolab-v2' }, { label: 'First prototype', href: 'https://aero-lab.vercel.app' }],
   diagram,
   sections: [

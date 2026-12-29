@@ -58,7 +58,8 @@ export type Project = {
   stack: string[];
   /** Null when no picture may be published: the card then draws the architecture. */
   cover: Picture | null;
-  tone: 'light' | 'dark';
+  /** Colour of the frame around the cover. 'full' lets a picture fill the frame. */
+  mat: string;
   links: { label: string; href: string }[];
   /** Homepage answers. Only the flagship projects have them. */
   featured?: { problem: string; contribution: string; engineering: string };

@@ -7,8 +7,8 @@ export const imalex: Project = {
   role: 'Design and front-end engineering',
   responsibilities: ['Structure and page design', 'Front-end implementation', 'Contact path for partners'],
   stack: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'Supabase'],
-  cover: { src: '/work/imalex.webp', width: 1018, height: 690, alt: 'IMALEX website on a laptop, with the headline “Science and nature in perfect balance” on dark green' },
-  tone: 'light', links: [{ label: 'Source code', href: 'https://github.com/MehdiBouchachi/IMALEX' }],
+  cover: { src: '/work/imalex-screen.webp', width: 1280, height: 800, alt: 'IMALEX website, with the headline “Science and nature in perfect balance” on dark green' },
+  mat: '#cfded5', links: [{ label: 'Source code', href: 'https://github.com/MehdiBouchachi/IMALEX' }],
   sections: [
     { id: 'problem', title: 'The problem', blocks: [{ type: 'text', paragraphs: ['IMALEX works on cosmetics, nutraceuticals, biopesticides, animal nutrition and agri-food. A cosmetics brand and an agricultural buyer look for very different proof, and a single brochure page would lose both.'] }] },
     { id: 'solution', title: 'The solution', blocks: [{ type: 'text', paragraphs: ['The site opens with what the company does, then presents its research capabilities, the five industries it serves and its way of working. A request form gives partners a direct way in.'] }] },
@@ -25,7 +25,7 @@ export const events: Project = {
   responsibilities: ['Event and programme pages', 'Registration flow', 'Deployment before each event'],
   stack: ['Next.js', 'React', 'Tailwind CSS', 'GSAP', 'Supabase', 'Vercel'],
   cover: { src: '/work/workshop-1.webp', width: 1800, height: 1125, alt: 'Website for the Distance Learning at Blida 1 University workshop, with date, place and registration button' },
-  tone: 'light',
+  mat: '#d9e4f2',
   links: [{ label: 'Distance Learning workshop', href: 'https://workshop-blida.vercel.app' }, { label: 'Pedagogical AI day', href: 'https://blida-event.vercel.app' }],
   sections: [
     { id: 'problem', title: 'The problem', blocks: [{ type: 'text', paragraphs: ['Academic events come with a fixed date and little time. Participants need the programme, the place and a way to register. Organisers need the list.'] }] },
@@ -42,8 +42,8 @@ export const itc: Project = {
   role: 'Front-end engineering within the technical team',
   responsibilities: ['Website interfaces', 'Reusable components and responsive layouts', 'Collaboration and delivery workflow'],
   stack: ['Next.js', 'React', 'Git'],
-  cover: { src: '/work/itc-blida.webp', width: 874, height: 484, alt: 'ITC Blida website with the headline “Information Technology Community” on black' },
-  tone: 'light', links: [],
+  cover: { src: '/work/itc-blida-screen.webp', width: 874, height: 472, alt: 'ITC Blida website with the headline “Information Technology Community” on black' },
+  mat: '#e9dcda', links: [],
   sections: [
     { id: 'problem', title: 'The problem', blocks: [{ type: 'text', paragraphs: ['Student communities change every year. New members, new departments and new events arrive, and the people who built the website graduate. The site has to survive its authors.'] }] },
     { id: 'solution', title: 'My contribution', blocks: [{ type: 'text', paragraphs: ['I worked on the interfaces as part of the technical team: page sections built from shared components, layouts that hold on small screens, and the shared Git workflow behind them.'] }, { type: 'decisions', items: [{ decision: 'Sections as components', reason: 'A new event or department reuses existing parts instead of a new page design.' }] }] },
@@ -59,8 +59,8 @@ export const itcp: Project = {
   role: 'Product design and system design',
   responsibilities: ['Tournament rules turned into states and permissions', 'Participant and organiser journeys', 'Interface design'],
   stack: ['System design', 'Product design', 'React'],
-  cover: { src: '/work/itcp.webp', width: 1031, height: 690, alt: 'ITCP tournament website on a laptop, with the headline “Code. Compete. Conquer.” and a coliseum illustration' },
-  tone: 'light', links: [],
+  cover: { src: '/work/itcp-screen.webp', width: 1280, height: 800, alt: 'ITCP tournament website, with the headline “Code. Compete. Conquer.” and a coliseum illustration' },
+  mat: '#e6d5cd', links: [],
   sections: [
     { id: 'problem', title: 'The problem', blocks: [{ type: 'text', paragraphs: ['A team tournament has rounds, a bracket, visible and hidden test cases, and organisers who must be able to intervene. During an event nobody has time to read a manual, so the rules have to be clear in the interface.'] }] },
     { id: 'solution', title: 'The design', blocks: [{ type: 'facts', items: [{ term: 'Roles', detail: 'Participants, teams and organisers, each with a defined set of actions.' }, { term: 'Phases', detail: 'Registration, rounds and results move forward only when an organiser decides.' }, { term: 'Submissions', detail: 'Public tests give feedback. Hidden tests decide the score.' }] }] },
@@ -76,8 +76,8 @@ export const healance: Project = {
   role: 'Platform and workflow design, within a team',
   responsibilities: ['Response workflow from alert to hospital', 'Bracelet-to-platform communication concept', 'Emergency dashboards and medical record access'],
   stack: ['Next.js', 'NestJS', 'PostgreSQL', 'MQTT', 'Figma'],
-  cover: { src: '/work/healance.webp', width: 975, height: 690, alt: 'Healance website on a laptop, with a map showing an accident alert and a route' },
-  tone: 'light', links: [],
+  cover: { src: '/work/healance-screen.webp', width: 1280, height: 800, alt: 'Healance website, with a map showing an accident alert and a route' },
+  mat: '#d6e0f7', links: [],
   sections: [
     { id: 'problem', title: 'The problem', blocks: [{ type: 'text', paragraphs: ['After a road accident, time is lost in finding out where it happened, who is hurt and which hospital can take them. A victim who is alone may not be able to call at all.'] }] },
     { id: 'solution', title: 'The prototype', blocks: [{ type: 'text', paragraphs: ['A bracelet detects a crash and raises an alert with its location. The platform passes it to a coordinating hospital, and an emergency record called LDX gives responders access to key medical information. During the hackathon the bracelet’s sensor data was simulated.'] }] },

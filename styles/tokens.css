@@ -1,11 +1,11 @@
-/* Every colour, face and distance used on the site. Components never name a raw colour. */
+/* Every colour, size and distance used on the site. Components never name a raw colour. */
 :root {
-  --bg: #fafaf8;
-  --surface: #f0f1ee;
-  --ink: #15191f;
-  --muted: #535c67;
-  --rule: #d9dbd6;
-  --rule-strong: #868d95;
+  --bg: #ffffff;
+  --surface: #f4f6f8;
+  --ink: #10151c;
+  --muted: #55606d;
+  --rule: #e1e5ea;
+  --rule-strong: #838d99;
   --accent: #1d4fd7;
   --accent-solid: #1d4fd7;
   --accent-hover: #173fae;
@@ -13,21 +13,24 @@
   --positive: #16704a;
   --danger: #b42318;
 
-  --display: var(--font-display), 'Helvetica Neue', Arial, sans-serif;
   --sans: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
-  --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+  --display: var(--sans);
 
-  --text-s: 0.9rem;
-  --text-m: 1.0625rem;
-  --text-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
-  --title-s: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
-  --title-m: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem);
-  --title-l: clamp(2.1rem, 1.5rem + 2.7vw, 3.9rem);
-  --title-xl: clamp(2.7rem, 1.6rem + 4.6vw, 5.6rem);
+  /* Seven sizes. Nothing on the site uses another one. */
+  --type-note: 0.875rem;
+  --type-body: 1rem;
+  --type-lead: 1.25rem;
+  --type-title: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);
+  --type-section: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+  --type-page: clamp(2.25rem, 1.8rem + 1.8vw, 3rem);
+  --type-hero: clamp(2.4rem, 1.3rem + 5.4vw, 6rem);
 
-  --gutter: clamp(20px, 4vw, 56px);
-  --section: clamp(76px, 10vw, 148px);
-  --radius: 3px;
+  /* Distances are multiples of eight. */
+  --gap: 24px;
+  --block: 48px;
+  --section: clamp(72px, 8.4vw, 120px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --radius: 4px;
   --header: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
@@ -37,12 +40,12 @@
 :root[data-theme='dark'],
 .ink {
   --bg: #0c1016;
-  --surface: #151b24;
-  --ink: #edf0f4;
-  --muted: #a5afbb;
-  --rule: #28313c;
+  --surface: #141a22;
+  --ink: #eef1f5;
+  --muted: #a3adb9;
+  --rule: #252e39;
   --rule-strong: #6c7886;
-  --accent: #86b3ff;
+  --accent: #8ab4ff;
   --accent-solid: #2f66e6;
   --accent-hover: #4478f0;
   --positive: #6fd0a2;
