@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Closing from '@/components/Closing';
 import JsonLd from '@/components/JsonLd';
-import { Action, Shot } from '@/components/ui';
+import { Action, Frame } from '@/components/ui';
 import Blocks from '@/components/work/Blocks';
 import { findProject, projects } from '@/content/projects';
 import { pageMetadata, person } from '@/lib/metadata';
@@ -33,28 +33,36 @@ export default async function CaseStudy({ params }: Params) {
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Work', item: `${SITE_URL}/work/` }, { '@type': 'ListItem', position: 2, name: project.title, item: url }] },
       ] }} />
 
-      <header className="wrap case-head">
+      <header className="wrap page-head">
         <p className="crumb"><Link href="/work/">Work</Link></p>
-        <h1>{project.title}</h1>
-        <p className="lead">{project.summary}</p>
-        {project.links.length > 0 && (
-          <div className="actions">{project.links.map((link, index) => <Action key={link.href} href={link.href} kind={index === 0 ? 'solid' : 'line'}>{link.label}</Action>)}</div>
-        )}
+        <div className="split">
+          <h1>{project.title}</h1>
+          <div className="stack">
+            <p className="statement">{project.summary}</p>
+            {project.links.length > 0 && (
+              <div className="actions">{project.links.map((link, index) => <Action key={link.href} href={link.href} kind={index === 0 ? 'solid' : 'line'}>{link.label}</Action>)}</div>
+            )}
+          </div>
+        </div>
       </header>
 
-      {project.cover && <div className="wrap case-cover"><Shot picture={project.cover} sizes="(min-width: 1320px) 1210px, 92vw" priority /></div>}
+      {project.cover && <div className="wrap case-cover"><Frame project={project} sizes="(min-width: 1296px) 1200px, 92vw" priority /></div>}
 
-      <dl className="wrap case-facts">
-        <div><dt>Status</dt><dd>{project.status}<span>{project.statusNote}</span></dd></div>
-        <div><dt>My role</dt><dd>{project.role}</dd></div>
-        <div><dt>Period</dt><dd>{project.period}</dd></div>
-        {project.organisation && <div><dt>For</dt><dd>{project.organisation}</dd></div>}
-        <div className="case-facts-wide"><dt>Responsibilities</dt><dd><ul>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
-        <div className="case-facts-wide"><dt>Technologies</dt><dd>{project.stack.join(', ')}</dd></div>
-      </dl>
+      <div className="wrap split case-facts">
+        <dl>
+          <div><dt>Status</dt><dd>{project.status}<span>{project.statusNote}</span></dd></div>
+          <div><dt>Period</dt><dd>{project.period}</dd></div>
+          <div><dt>My role</dt><dd>{project.role}</dd></div>
+          {project.organisation && <div><dt>For</dt><dd>{project.organisation}</dd></div>}
+        </dl>
+        <dl>
+          <div><dt>Responsibilities</dt><dd><ul>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+          <div><dt>Technologies</dt><dd>{project.stack.join(', ')}</dd></div>
+        </dl>
+      </div>
 
-      <div className="wrap case-body">
-        <nav className="contents" aria-label="On this page">
+      <div className="wrap"><div className="sheet split">
+        <nav className="contents rail-follow" aria-label="On this page">
           <ul>{project.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>
         </nav>
         <div className="case-sections">
@@ -65,16 +73,16 @@ export default async function CaseStudy({ params }: Params) {
             </section>
           ))}
         </div>
-      </div>
+      </div></div>
 
-      <aside className="wrap related" aria-labelledby="related-title">
-        <h2 id="related-title">Related projects</h2>
-        <ul>
+      <aside className="wrap" aria-labelledby="related-title"><div className="sheet split related">
+        <h2 id="related-title" className="title">Related projects</h2>
+        <ul className="halves">
           {related.map((item) => (
-            <li key={item.slug}><Link href={`/work/${item.slug}/`}><strong>{item.title}</strong><span>{item.summary}</span></Link></li>
+            <li key={item.slug}><Link href={`/work/${item.slug}/`}><Frame project={item} sizes="(min-width: 960px) 400px, 92vw" decorative /><h3>{item.title}</h3><p>{item.summary}</p></Link></li>
           ))}
         </ul>
-      </aside>
+      </div></aside>
       <Closing title="Working on something similar?" text="Describe the problem in your own words. A few sentences are enough to start." />
     </article>
   );

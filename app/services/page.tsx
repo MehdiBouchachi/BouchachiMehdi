@@ -17,32 +17,36 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={{ '@graph': services.map((service) => ({ '@type': 'Service', name: service.title, description: service.outcome, provider: { '@id': person['@id'], '@type': 'Person', name: person.name } })) }} />
-      <div className="wrap page-head">
+      <div className="wrap page-head split">
         <h1>Services</h1>
-        <p className="lead">You know the problem better than anyone. My job is to understand it, propose the smallest system that solves it, and put that system into use.</p>
-        <nav aria-label="Services on this page">
-          <ul className="jump">{services.map((service) => <li key={service.id}><a href={`#${service.id}`}>{service.title}</a></li>)}</ul>
-        </nav>
+        <div>
+          <p className="statement">You know the problem better than anyone. My job is to understand it, propose the smallest system that solves it, and put that system into use.</p>
+          <nav className="jump" aria-label="Services on this page">
+            <ul>{services.map((service) => <li key={service.id}><a href={`#${service.id}`}>{service.title}</a></li>)}</ul>
+          </nav>
+        </div>
       </div>
 
-      <div className="services">
-        {services.map((service) => (
-          <section key={service.id} id={service.id} aria-labelledby={`${service.id}-title`}>
-            <div className="wrap service">
+      {services.map((service) => (
+        <section key={service.id} id={service.id} className="wrap" aria-labelledby={`${service.id}-title`}>
+          <div className="sheet split">
+            <div className="rail rail-follow">
+              <h2 id={`${service.id}-title`} className="title">{service.title}</h2>
+              <Action href={`/contact/?type=${service.inquiry}`} kind="line">Discuss this<span className="visually-hidden">: {service.title}</span></Action>
+            </div>
+            <div className="stack">
               <div className="service-pitch">
-                <h2 id={`${service.id}-title`}>{service.title}</h2>
-                <p className="service-problem">{service.problem}</p>
-                <p>{service.outcome}</p>
-                <Action href={`/contact/?type=${service.inquiry}`} kind="line">Discuss this</Action>
+                <p className="lead">{service.problem}</p>
+                <p className="lead quiet">{service.outcome}</p>
               </div>
-              <div className="service-detail">
-                <p className="service-for"><strong>For</strong> {service.audience}</p>
-                <div className="service-lists">
-                  <div><h3>What I can build</h3><ul>{service.build.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                  <div><h3>What you receive</h3><ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></div>
-                </div>
-                <p><strong>How it starts.</strong> {service.start}</p>
-                <p className="service-proof">
+              <div className="halves">
+                <div><h3 className="list-title">What I can build</h3><ul>{service.build.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                <div><h3 className="list-title">What you receive</h3><ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></div>
+              </div>
+              <div className="thirds service-meta">
+                <p><strong>Who it is for</strong> {service.audience}</p>
+                <p><strong>How it starts</strong> {service.start}</p>
+                <p>
                   <strong>Shown in</strong>{' '}
                   {service.projects.map((slug, index) => {
                     const project = findProject(slug);
@@ -51,24 +55,28 @@ export default function ServicesPage() {
                 </p>
               </div>
             </div>
-          </section>
-        ))}
-      </div>
+          </div>
+        </section>
+      ))}
 
-      <section className="wrap terms" aria-labelledby="terms-title">
-        <div>
+      <section className="wrap" aria-labelledby="terms-title">
+        <div className="sheet split">
           <h2 id="terms-title">How we work together</h2>
-          <ol>
-            <li><strong>First conversation.</strong> You describe the situation. I ask questions, and tell you if I am not the right person.</li>
-            <li><strong>Written proposal.</strong> Scope, stages, what is excluded, and a quotation for your project. There are no fixed packages.</li>
-            <li><strong>Build in stages.</strong> You see working software along the way and can change course between stages.</li>
-            <li><strong>Handover.</strong> Code, access and documentation are yours. Further maintenance is agreed separately.</li>
-          </ol>
+          <dl className="rows">
+            <div><dt>First conversation</dt><dd>You describe the situation. I ask questions, and tell you if I am not the right person.</dd></div>
+            <div><dt>Written proposal</dt><dd>Scope, stages, what is excluded, and a quotation for your project. There are no fixed packages.</dd></div>
+            <div><dt>Build in stages</dt><dd>You see working software along the way and can change course between stages.</dd></div>
+            <div><dt>Handover</dt><dd>Code, access and documentation are yours. Further maintenance is agreed separately.</dd></div>
+          </dl>
         </div>
-        <div className="aside-note">
-          <h2>{connectedSystems.title}</h2>
-          <p>{connectedSystems.text}</p>
-          <p><Link href={`/work/${connectedSystems.project}/`}>Read the AeroLab case study</Link></p>
+      </section>
+      <section className="wrap" aria-labelledby="connected-title">
+        <div className="sheet split">
+          <h2 id="connected-title" className="title">{connectedSystems.title}</h2>
+          <div className="aside stack">
+            <p className="lead">{connectedSystems.text}</p>
+            <p><Link href={`/work/${connectedSystems.project}/`}>Read the AeroLab case study</Link></p>
+          </div>
         </div>
       </section>
       <Closing />

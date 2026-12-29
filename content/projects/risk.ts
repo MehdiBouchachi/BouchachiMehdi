@@ -30,7 +30,7 @@ export const risk: Project = {
   responsibilities: ['Permission model and job queue', 'Discord bot, worker and server provisioning', 'Website, creator and staff workspaces', 'Backups and operating procedures'],
   stack: ['TypeScript', 'Next.js', 'NestJS', 'discord.js', 'PostgreSQL', 'Prisma', 'Docker Compose', 'Caddy'],
   cover: { src: '/work/risk-home.webp', width: 1800, height: 1040, alt: 'RISK website with the headline “Play. Compete. Make your mark.” beside a red emblem' },
-  tone: 'dark',
+  mat: '#241316',
   links: [],
   diagram,
   sections: [

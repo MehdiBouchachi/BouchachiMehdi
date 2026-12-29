@@ -52,7 +52,7 @@ export const diwan: Project = {
   responsibilities: ['Service boundaries and data ownership', 'Authorisation and session model', 'Service, worker and interface implementation', 'Test strategy, recovery drills and release rehearsal'],
   stack: ['Rust', 'C#', 'ASP.NET Core', 'React', 'TypeScript', 'PostgreSQL', 'NATS JetStream', 'ZITADEL', 'Caddy', 'Docker Compose'],
   cover: null,
-  tone: 'dark',
+  mat: '#0f151d',
   links: [],
   featured: {
     problem: 'A club’s decisions, roles and sensitive reports end up scattered across chats and spreadsheets, where nobody controls who sees what.',

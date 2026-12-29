@@ -12,8 +12,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="wrap contact">
-      <div className="contact-side">
+    <div className="wrap contact split">
+      <div className="contact-side rail">
         <h1>Start a project</h1>
         <p className="lead">Describe the situation in your own words. You do not need a specification.</p>
         <h2>What helps me answer well</h2>

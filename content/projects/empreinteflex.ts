@@ -49,7 +49,7 @@ export const empreinteflex: Project = {
     src: '/work/ef-product.webp', width: 1800, height: 1125,
     alt: 'Empreinte Flex product page for the Prestige Spring mattress, with price, size and thickness choices',
   },
-  tone: 'light',
+  mat: '#dde5f1',
   links: [{ label: 'Visit empreinteflex.com', href: 'https://empreinteflex.com' }],
   featured: {
     problem: 'The brand sells online and in a showroom. A storefront alone could not tell the team what was in stock, sold or promised.',

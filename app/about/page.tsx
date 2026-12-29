@@ -27,43 +27,50 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={{ '@type': 'ProfilePage', mainEntity: person }} />
-      <div className="wrap about-head">
-        <div>
+      <div className="wrap about-head split">
+        <div className="portrait">
+          <Image src="/media/photos/portrait-side.webp" width={1350} height={1800} priority alt="Mehdi Bouchachi looking to the side, beside a wall of green and white patterned tiles" sizes="(min-width: 960px) 400px, 92vw" />
+        </div>
+        <div className="about-text">
           <h1>Bouchachi Mohamed Mehdi</h1>
-          <p className="lead">I am a full-stack software engineer in Blida, Algeria. I design systems, build them, and look after them once they run.</p>
-          <p>I started with interfaces. The questions I kept meeting were behind them: who may do this, what happens when two people click together, what is left after the server restarts. Following those questions led me to architecture, databases and infrastructure.</p>
-          <p>Today I work on all of these layers, for businesses, for university projects and for the technical community around me.</p>
+          <p className="statement">I am a full-stack software engineer in Blida, Algeria. I design systems, build them, and look after them once they run.</p>
+          <p className="quiet">I started with interfaces. The questions I kept meeting were behind them: who may do this, what happens when two people click together, what is left after the server restarts. Following those questions led me to architecture, databases and infrastructure.</p>
+          <p className="quiet">Today I work on all of these layers, for businesses, for university projects and for the technical community around me.</p>
           <div className="actions">
             <a className="action action-solid" href={site.cv} download>Download CV</a>
             <Action href={site.github} kind="line">GitHub</Action>
           </div>
         </div>
-        <Image src="/media/photos/portrait-side.webp" width={1350} height={1800} priority alt="Mehdi Bouchachi looking to the side, beside a wall of green and white patterned tiles" sizes="(min-width: 900px) 38vw, 92vw" />
       </div>
 
-      <section className="wrap principles" aria-labelledby="principles-title">
-        <h2 id="principles-title">How I think about software</h2>
-        <dl className="ruled">
+      <section className="wrap" aria-labelledby="principles-title">
+        <div className="sheet split">
+          <h2 id="principles-title">How I think about software</h2>
+          <dl className="rows">
           <div><dt>Simple until proven otherwise</dt><dd>One application and one database solve most business problems. I add a moving part when I can name the reason, and I write that reason down.</dd></div>
           <div><dt>Rules belong close to the data</dt><dd>An interface can hide a button. Only the server and the database can guarantee that something never happens.</dd></div>
           <div><dt>Say what is true</dt><dd>A system should show “unknown” when it does not know. I try to report my own work the same way, including what was not tested.</dd></div>
           <div><dt>Leave it readable</dt><dd>Someone else will open this code at a bad moment. Names, tests and a short runbook are written for that person.</dd></div>
         </dl>
+        </div>
       </section>
 
       <section className="wrap" aria-labelledby="history-title">
-        <div className="section-head"><h2 id="history-title">Experience and education</h2></div>
-        <ol className="history">
-          {history.map((item) => <li key={item.title}><p>{item.period}</p><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}
-        </ol>
+        <div className="sheet split">
+          <h2 id="history-title">Experience and education</h2>
+          <ol className="rows">
+            {history.map((item) => <li key={item.title}><p>{item.period}</p><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}
+          </ol>
+        </div>
       </section>
 
-      <section id="expertise" className="expertise" aria-labelledby="expertise-title">
-        <div className="wrap">
-          <div className="section-head">
+      <section id="expertise" className="wrap" aria-labelledby="expertise-title">
+        <div className="sheet split">
+          <div className="rail">
             <h2 id="expertise-title">Technical expertise</h2>
-            <p>Listed with the projects where I used it, so you can judge the depth yourself.</p>
+            <p className="quiet">Listed with the projects where I used it, so you can judge the depth yourself.</p>
           </div>
+          <div>
           {expertise.map((group) => (
             <div key={group.area} className="expertise-row">
               <div><h3>{group.area}</h3><p>{group.note}</p></div>
@@ -80,16 +87,19 @@ export default function AboutPage() {
               </ul>
             </div>
           ))}
+          </div>
         </div>
       </section>
 
       <section className="wrap community" aria-labelledby="community-title">
-        <Image data-reveal src="/media/photos/university-pedagogy.webp" width={1280} height={960} alt="Mehdi receiving a certificate from two members of the University of Blida 1" sizes="(min-width: 900px) 50vw, 92vw" />
-        <div>
-          <h2 id="community-title">Community</h2>
-          <p>Teaching is how I check that I understand something. In the ITC community I have mentored developers, coached competitive programming and worked in the technical team that keeps events running.</p>
-          <p>For the University of Blida 1, I designed and deployed the websites of two academic events in 2026.</p>
-          <Action href="/recognition/" kind="line">Recognition and certificates</Action>
+        <div className="sheet split">
+          <div className="rail">
+            <h2 id="community-title">Community</h2>
+            <p className="quiet">Teaching is how I check that I understand something. In the ITC community I have mentored developers, coached competitive programming and worked in the technical team that keeps events running.</p>
+            <p className="quiet">For the University of Blida 1, I designed and deployed the websites of two academic events in 2026.</p>
+            <Action href="/recognition/" kind="line">Recognition and certificates</Action>
+          </div>
+          <Image className="photo" data-reveal src="/media/photos/university-pedagogy.webp" width={1280} height={960} alt="Mehdi receiving a certificate from two members of the University of Blida 1" sizes="(min-width: 960px) 820px, 92vw" />
         </div>
       </section>
       <Closing />
