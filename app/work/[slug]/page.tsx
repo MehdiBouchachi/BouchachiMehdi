@@ -1,26 +1,81 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
-import {ArrowLeft,ArrowUpRight,ArrowRight,ExternalLink,Mail} from 'lucide-react';
-import {projects,site} from '@/data/site';
-import {ProjectArt} from '@/components/ProjectArt';
-import Navigation from '@/components/Navigation';
-import Reveal from '@/components/Reveal';
-import Heading from '@/components/ui/Heading';
-import Text from '@/components/ui/Text';
-import Button from '@/components/ui/Button';
-export function generateStaticParams(){return projects.map(p=>({slug:p.slug}))}
-export function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{return params.then(({slug})=>{const p=projects.find(x=>x.slug===slug);return {title:p?`${p.title} | Case Study`:'Project',description:p?.description}})}
-export default async function ProjectPage({params}:{params:Promise<{slug:string}>}){
- const {slug}=await params;
- const project=projects.find(p=>p.slug===slug); if(!project)notFound();
- const current=projects.findIndex(p=>p.slug===slug);const next=projects[(current+1)%projects.length];
- return <><Navigation/><Reveal/><main className="case-page">
-   <section className="case-hero"><div className="wrap"><Link href="/#work" className="case-back"><ArrowLeft size={17}/> ALL PROJECTS</Link><div className="case-heading-row"><div><div className="case-kicker hero-anim">PROJECT / {project.number} · {project.categoryLabel.toUpperCase()}</div><Heading level={1} variant="page" className="case-title hero-anim">{project.title}<span>.</span></Heading><Text variant="lead" className="case-lead hero-anim">{project.lead}</Text></div><div className="case-hero-index hero-anim">{project.number}<span>/06</span></div></div><div className="case-artwork hero-anim" style={{'--art-accent':project.accent} as React.CSSProperties}><ProjectArt type={project.art} image={project.image} title={project.title}/></div></div></section>
-   <section className="case-body section-pad"><div className="wrap"><div className="case-overview" data-reveal><span className="case-label">OVERVIEW</span><Text variant="lead">{project.description}</Text></div><div className="case-columns"><aside className="case-sidebar" data-reveal><div><span className="case-label">YEAR</span><strong>{project.year}</strong></div><div><span className="case-label">CATEGORY</span><strong>{project.categoryLabel}</strong></div><div><span className="case-label">TECHNOLOGIES</span><div className="case-tags">{project.stack.map(tag=><span key={tag}>{tag}</span>)}</div></div>{project.links?.map(link=><Button variant="text" className="case-external" key={link.href} href={link.href} rel="noopener noreferrer" target="_blank">{link.label}<ArrowUpRight size={17}/></Button>)}</aside>
-    <div className="case-narrative"><div className="case-block" data-reveal><span className="case-block-n">01</span><div><Heading level={3} variant="subsection">The challenge</Heading><Text>{project.detail.challenge}</Text></div></div><div className="case-block" data-reveal><span className="case-block-n">02</span><div><Heading level={3} variant="subsection">The approach</Heading><Text>{project.detail.approach}</Text></div></div><div className="case-block" data-reveal><span className="case-block-n">03</span><div><Heading level={3} variant="subsection">The outcome</Heading><Text>{project.detail.outcome}</Text></div></div><div className="case-responsibilities" data-reveal><span className="case-label">MY CONTRIBUTIONS / FOCUS</span>{project.responsibilities.map((r,i)=><Text key={r}><span>{String(i+1).padStart(2,'0')}</span>{r}</Text>)}</div></div>
-   </div></div></section>
-   <section className="case-next"><Link href={`/work/${next.slug}/`} className="wrap case-next-inner"><div><span>UP NEXT / {next.number}</span><Heading level={2} variant="section">{next.title}<ArrowUpRight size={40}/></Heading></div><ArrowRight className="case-next-large" size={80} strokeWidth={1}/></Link></section>
-   <div className="case-footer wrap"><a href={`mailto:${site.email}`}>LET’S COLLABORATE <Mail size={15}/></a><Link href="/#work">BACK TO ALL PROJECTS ↑</Link></div>
- </main></>
+import { notFound } from 'next/navigation';
+import Closing from '@/components/Closing';
+import JsonLd from '@/components/JsonLd';
+import { Action, Shot } from '@/components/ui';
+import Blocks from '@/components/work/Blocks';
+import { findProject, projects } from '@/content/projects';
+import { pageMetadata, person } from '@/lib/metadata';
+import { SITE_URL } from '@/lib/site';
+
+type Params = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const project = findProject((await params).slug);
+  if (!project) return {};
+  return pageMetadata({ title: `${project.title}: ${project.kind}`, description: project.summary, path: `/work/${project.slug}/`, type: 'article' });
+}
+
+export default async function CaseStudy({ params }: Params) {
+  const project = findProject((await params).slug);
+  if (!project) notFound();
+  const related = project.related.map(findProject).filter((item) => item !== undefined);
+  const url = `${SITE_URL}/work/${project.slug}/`;
+
+  return (
+    <article className="case">
+      <JsonLd data={{ '@graph': [
+        { '@type': 'CreativeWork', '@id': `${url}#work`, url, name: project.title, description: project.summary, creativeWorkStatus: project.status, keywords: project.stack.join(', '), creator: { '@id': person['@id'], '@type': 'Person', name: person.name }, ...(project.cover ? { image: SITE_URL + project.cover.src } : {}) },
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Work', item: `${SITE_URL}/work/` }, { '@type': 'ListItem', position: 2, name: project.title, item: url }] },
+      ] }} />
+
+      <header className="wrap case-head">
+        <p className="crumb"><Link href="/work/">Work</Link></p>
+        <h1>{project.title}</h1>
+        <p className="lead">{project.summary}</p>
+        {project.links.length > 0 && (
+          <div className="actions">{project.links.map((link, index) => <Action key={link.href} href={link.href} kind={index === 0 ? 'solid' : 'line'}>{link.label}</Action>)}</div>
+        )}
+      </header>
+
+      {project.cover && <div className="wrap case-cover"><Shot picture={project.cover} sizes="(min-width: 1320px) 1210px, 92vw" priority /></div>}
+
+      <dl className="wrap case-facts">
+        <div><dt>Status</dt><dd>{project.status}<span>{project.statusNote}</span></dd></div>
+        <div><dt>My role</dt><dd>{project.role}</dd></div>
+        <div><dt>Period</dt><dd>{project.period}</dd></div>
+        {project.organisation && <div><dt>For</dt><dd>{project.organisation}</dd></div>}
+        <div className="case-facts-wide"><dt>Responsibilities</dt><dd><ul>{project.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul></dd></div>
+        <div className="case-facts-wide"><dt>Technologies</dt><dd>{project.stack.join(', ')}</dd></div>
+      </dl>
+
+      <div className="wrap case-body">
+        <nav className="contents" aria-label="On this page">
+          <ul>{project.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>
+        </nav>
+        <div className="case-sections">
+          {project.sections.map((section) => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              <Blocks blocks={section.blocks} />
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <aside className="wrap related" aria-labelledby="related-title">
+        <h2 id="related-title">Related projects</h2>
+        <ul>
+          {related.map((item) => (
+            <li key={item.slug}><Link href={`/work/${item.slug}/`}><strong>{item.title}</strong><span>{item.summary}</span></Link></li>
+          ))}
+        </ul>
+      </aside>
+      <Closing title="Working on something similar?" text="Describe the problem in your own words. A few sentences are enough to start." />
+    </article>
+  );
 }
