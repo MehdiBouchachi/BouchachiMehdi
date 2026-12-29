@@ -1,0 +1,29 @@
+.contact { display: grid; gap: 48px 88px; padding-block: clamp(40px, 6vw, 88px) var(--section); }
+.contact-side h1 { margin-bottom: 18px; }
+.contact-side h2 { margin: 36px 0 10px; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.contact-side li { padding: 9px 0; border-top: 1px solid var(--rule); color: var(--muted); }
+.contact-side p:not(.lead) { color: var(--muted); }
+.contact-side p a { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+@media (min-width: 960px) { .contact { grid-template-columns: 5fr 7fr; } }
+.inquiry { display: grid; gap: 24px; align-content: start; }
+.field-pair { display: grid; gap: 24px; }
+@media (min-width: 600px) { .field-pair { grid-template-columns: 1fr 1fr; } }
+.field label { display: block; margin-bottom: 8px; font-weight: 600; line-height: 1.4; }
+.field label span { font-weight: 400; color: var(--muted); }
+.field input, .field select, .field textarea { display: block; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--bg); line-height: 1.5; }
+.field textarea { resize: vertical; }
+.field :is(input, select, textarea):hover { border-color: var(--ink); }
+.field :is(input, select, textarea):focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field [aria-invalid] { border-color: var(--danger); }
+.field-error { margin-top: 8px; font-size: var(--text-s); line-height: 1.45; color: var(--danger); }
+.trap { position: absolute; left: -9999px; }
+.inquiry-end { display: grid; gap: 16px 24px; align-items: center; }
+.inquiry-end p { font-size: var(--text-s); line-height: 1.5; color: var(--muted); }
+.action[aria-disabled='true'] { opacity: 0.65; cursor: progress; }
+@media (min-width: 600px) { .inquiry-end { grid-template-columns: auto 1fr; } }
+.outcome { padding: 28px; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); align-self: start; }
+.outcome[role='alert'] { border-color: var(--danger); }
+.outcome h2 { font-size: var(--title-s); }
+.outcome p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.outcome .action { margin-top: 18px; background: var(--bg); }
+.outcome .actions .action { margin-top: 18px; }

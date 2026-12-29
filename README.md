@@ -1,73 +1,40 @@
-# Bouchachi Mohamed Mehdi — Portfolio
+# Bouchachi Mohamed Mehdi, portfolio
 
-A custom, animation-rich, responsive portfolio built with **Next.js 15, React 19, TypeScript, CSS and GSAP**. It includes actual provided photos, certificates, and logo.
+Next.js 15, React 19, TypeScript and plain CSS. GSAP draws the process diagram on the homepage.
 
-## Run locally
+## Run it
 
-Requires **Node.js 20+** (Node.js 22 recommended).
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
+npm run build        # production build
+npm start            # serve the production build
+npm run lint
+npx tsc --noEmit     # types
 ```
 
-Open http://localhost:3000
+## Change the content
 
-## Production build / easy static deployment
+| To change | Edit |
+| --- | --- |
+| Name, email, GitHub, CV, availability, navigation | `lib/site.ts` |
+| A project or case study | `content/projects/` |
+| Services, process, certificates, expertise | the matching file in `content/` |
+| Pictures | `public/work/`, `public/media/` |
 
-```bash
-npm run build
-```
+Set `availability` in `lib/site.ts` to show it on the site. It is `null`, so nothing is shown.
 
-The completed website is exported to `out/`. This is a **static site**, so there is no database, Node server, API key, or back-end service required to host it.
+## Deploy
 
-### Hostinger Business (static hosting)
+The site needs a Node.js host such as Vercel, or a server running `npm start`. Static-only hosting no longer
+works, because the contact endpoint and the redirects run on the server.
 
-1. Run `npm install` and `npm run build` on your computer or CI.
-2. Upload the **contents of `out/`** into the website's `public_html` directory using Hostinger File Manager, SFTP, or a CI deployment pipeline.
-3. Ensure the domain serves `index.html` with normal static-file hosting.
-4. If you prefer GitHub Actions, create a deploy workflow for your own Hostinger SFTP credentials (never commit secrets).
+On Vercel, use the default Next.js settings. Remove any custom output directory left from the previous version.
 
-### Hostinger VPS / Nginx
+Optional settings are described in `.env.example`.
 
-Serve `out/` as a static directory with Nginx; no Node runtime needed. `trailingSlash: true` makes routes available as `/work/itcp/index.html` etc.
+## More
 
-### Vercel / Netlify / Cloudflare Pages
-
-Build command: `npm run build`, output directory: `out`.
-
-## Personalize without digging into components
-
-Edit **`data/site.ts`** for the Next.js source. For the deploy-ready static version, edit `data/site.json` and run `node build-static.mjs`. After installing dependencies, you can synchronize JSON using `node export_site_data.cjs`. This controls:
-- Name, email, GitHub URL, CV path
-- Six projects and their case-study text (EmpreinteFlex, ITC Blida, ITCP, AeroLab, Healance, The Wild Oasis)
-- Technology tags, project links, categories and descriptions
-- Achievements, certificates, gallery captions
-
-The Wild Oasis uses deliberately conservative copy; update it with **your actual features, screenshots and stack** before sending the portfolio to recruiters.
-
-Image files are in `public/media/photos/` and `public/media/certificates/`. Logo is in `public/brand/` (dark and light variants). The CV is stored in `public/resume/`.
-
-## What works
-
-- Animated hero and GSAP scroll reveals
-- Dark/light theme toggle (saved in browser)
-- Mobile menu
-- Category filtering of selected work
-- Six dynamic case-study pages, all statically exported
-- Certificate and photo galleries with arrow-key navigation and Escape to close
-- About, skills, recognition, downloadable CV and email contact
-- Reduced-motion accessibility support
-- Responsive layouts and basic SEO metadata
-
-## Important editorial notes
-
-- Illustrations in project cards are **concept artwork**, not screenshots of the actual applications.
-- The Huawei result is reported as **second place (Agritech & Environmental Protection)** based on the supplied stage photos; certificate is evidence of participation.
-- No unsupported claims such as user counts, revenue growth, or platform traffic have been fabricated.
-- Your actual uploaded project screenshots can be added later by replacing the concept art.
-- Contact is `mailto:`. No contact submission backend is represented as working.
-
-## License / asset ownership
-
-Portfolio layout and code are customized for the user. Uploaded portraits, photos, certificates, CV and brand logo remain the owner's materials. Use these assets only with appropriate permission.
+- `docs/ARCHITECTURE.md`: structure, decisions, contact form, deployment

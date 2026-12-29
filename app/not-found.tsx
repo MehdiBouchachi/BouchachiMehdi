@@ -1,28 +1,19 @@
-import Link from 'next/link';
-import {ArrowRight, ArrowUpRight} from 'lucide-react';
-import Navigation from '@/components/Navigation';
+import type { Metadata } from 'next';
 import NotFoundArtwork from '@/components/NotFoundArtwork';
+import { Action } from '@/components/ui';
+import './not-found.css';
+
+export const metadata: Metadata = { title: 'Page not found' };
 
 export default function NotFound() {
-  return <>
-    <Navigation />
-    <main className="not-found-page">
-      <div className="wrap not-found-wrap">
-        <div className="not-found-eyebrow"><span>ERROR / 404</span><span>THE ROUTE ENDS HERE</span></div>
-        <div className="not-found-layout">
-          <div className="not-found-copy">
-            <p className="not-found-index">A small detour.</p>
-            <h1><span>Lost in the</span><em>system.</em></h1>
-            <p className="not-found-description">This page isn’t on the map. The rest of the work is right where you left it.</p>
-            <div className="not-found-actions">
-              <Link className="not-found-primary" href="/">Back to home <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link className="not-found-secondary" href="/#work">Explore the work <ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <NotFoundArtwork />
-        </div>
-        <div className="not-found-footer"><span>GOOD SYSTEMS LEAVE A WAY BACK.</span><span>BOUCHACHI MOHAMED MEHDI / PORTFOLIO</span></div>
+  return (
+    <div className="wrap not-found">
+      <div>
+        <h1>This page is not on the map.</h1>
+        <p className="lead">The address may be old or mistyped. The work is where it always was.</p>
+        <div className="actions"><Action href="/work/">Go to work</Action><Action href="/" kind="line">Go to the homepage</Action></div>
       </div>
-    </main>
-  </>;
+      <NotFoundArtwork />
+    </div>
+  );
 }

@@ -1,0 +1,52 @@
+/* Every colour, face and distance used on the site. Components never name a raw colour. */
+:root {
+  --bg: #fafaf8;
+  --surface: #f0f1ee;
+  --ink: #15191f;
+  --muted: #535c67;
+  --rule: #d9dbd6;
+  --rule-strong: #868d95;
+  --accent: #1d4fd7;
+  --accent-solid: #1d4fd7;
+  --accent-hover: #173fae;
+  --on-accent: #ffffff;
+  --positive: #16704a;
+  --danger: #b42318;
+
+  --display: var(--font-display), 'Helvetica Neue', Arial, sans-serif;
+  --sans: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
+  --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+
+  --text-s: 0.9rem;
+  --text-m: 1.0625rem;
+  --text-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  --title-s: clamp(1.2rem, 1.12rem + 0.35vw, 1.4rem);
+  --title-m: clamp(1.75rem, 1.4rem + 1.5vw, 2.6rem);
+  --title-l: clamp(2.1rem, 1.5rem + 2.7vw, 3.9rem);
+  --title-xl: clamp(2.7rem, 1.6rem + 4.6vw, 5.6rem);
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(76px, 10vw, 148px);
+  --radius: 3px;
+  --header: 72px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+/* .ink is a dark passage inside a light page. It shares the dark theme's values. */
+:root[data-theme='dark'],
+.ink {
+  --bg: #0c1016;
+  --surface: #151b24;
+  --ink: #edf0f4;
+  --muted: #a5afbb;
+  --rule: #28313c;
+  --rule-strong: #6c7886;
+  --accent: #86b3ff;
+  --accent-solid: #2f66e6;
+  --accent-hover: #4478f0;
+  --positive: #6fd0a2;
+  --danger: #ff9b91;
+  color-scheme: dark;
+}
+.ink { background: var(--bg); color: var(--ink); }

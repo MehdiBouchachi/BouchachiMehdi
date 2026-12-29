@@ -1,6 +1,6 @@
 'use client';
 
-import type {CSSProperties} from 'react';
+import {useEffect, useState, type CSSProperties} from 'react';
 import {usePathname} from 'next/navigation';
 
 /* 5x7 dot-matrix glyphs. In the zero, "2" marks the slash drawn in the accent colour. */
@@ -68,7 +68,7 @@ const statusOpacity = (a: number, b: number) =>
 const SATELLITES = [
   {label: '/WORK', x: 120, y: 96, line: 'M124 100H170L207 132', lx: 104, ly: 82},
   {label: '/ABOUT', x: 520, y: 96, line: 'M516 100H470L433 132', lx: 482, ly: 82},
-  {label: '/GALLERY', x: 120, y: 394, line: 'M124 398H170L207 358', lx: 94, ly: 424},
+  {label: '/SERVICES', x: 120, y: 394, line: 'M124 398H170L207 358', lx: 94, ly: 424},
 ];
 
 function Matrix({ghost = false}: {ghost?: boolean}) {
@@ -89,7 +89,10 @@ function Matrix({ghost = false}: {ghost?: boolean}) {
 }
 
 export default function NotFoundArtwork() {
-  const pathname = usePathname() || '/';
+  /* The page is prerendered without knowing the requested address, so the address appears after mounting. */
+  const requested = usePathname() || '/';
+  const [pathname, setPathname] = useState('/…');
+  useEffect(() => setPathname(requested), [requested]);
   const shownPath = pathname.length > 16 ? `${pathname.slice(0, 15)}…` : pathname;
 
   return <div className="not-found-art" aria-label={`Diagram: the request for ${pathname} finds no route and is redirected home`} role="img">
